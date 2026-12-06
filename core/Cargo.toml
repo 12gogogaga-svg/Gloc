@@ -1,0 +1,20 @@
+[package]
+name = "gloc_core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+idevice = { version = "=0.1.68", default-features = false, features = [
+  "aws-lc", "tcp", "core_device_proxy", "tunnel_tcp_stack", "rsd", "xpc", "dvt", "location_simulation",
+] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
